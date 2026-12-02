@@ -39,3 +39,17 @@ K_LQR = dlqr(A_LQR, B_LQR, Q_LQR, R_LQR);
 Kx_LQR = K_LQR(1);
 Ku_LQR = K_LQR(2);
 Ki_LQR = K_LQR(3);
+
+% Limites del controlador con Vs = 5 V: duty de 45 a 82 %
+Duty_min = 45;
+Duty_max = 82;
+DeltaD_min = Duty_min - D0;
+DeltaD_max = Duty_max - D0;
+
+% Anti-windup: 1 activo. El valor 0 se usa solo para comparar en simulacion.
+AW_activo = 1;
+
+% Escenario nominal (10 -> 12 V en 25 ms). Los scripts de prueba lo cambian.
+Vref_0 = 10;  Vref_1 = 12;  Vref_2 = 12;  Vref_3 = 12;
+t1 = 0.025;   t2 = 1;       t3 = 2;
+Tfin = 0.05;
